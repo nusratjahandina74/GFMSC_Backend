@@ -50,6 +50,7 @@ import libraryRoutes from "./routes/libraryRoutes.js";
 import admissionRoutes from "./routes/admissionRoutes.js";
 import idCardRoutes from "./routes/idCardRoutes.js";
 import landingPageRoutes from "./routes/landingPages.js";
+import internalRoutes from "./routes/internalRoutes.js";
 import uploadRoutes from "./routes/uploadRoutes.js";
 import sliderRoutes from "./routes/sliderRoutes.js";
 import galleryRoutes from "./routes/galleryRoutes.js";
@@ -228,6 +229,10 @@ app.use("/api/slider", sliderRoutes);
 app.use("/api/gallery", galleryRoutes);
 app.use("/api/landing-pages", landingPageRoutes);
 app.use("/api", landingPageRoutes);
+
+// Internal, server-to-server API (X-Internal-Secret gated). Lets the GBSKS Core
+// Super Admin dashboard read LIVE school counts from this backend.
+app.use("/api/internal", internalRoutes);
 
 app.get("/", (req, res) => {
   res.status(200).json({ success: true, message: "GFMSC API is running." });
